@@ -69,6 +69,22 @@
     <style>
         .tabular-nums, .font-mono { font-variant-numeric: tabular-nums; }
         [x-cloak] { display: none !important; }
+        @media (max-width: 1023.98px) {
+            #jbg-sidebar {
+                position: fixed;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                width: 16rem;
+                z-index: 40;
+                transform: translateX(-100%);
+                pointer-events: none;
+            }
+            #jbg-sidebar.is-open {
+                transform: translateX(0);
+                pointer-events: auto;
+            }
+        }
         html {
             -webkit-text-size-adjust: 100%;
             -webkit-tap-highlight-color: transparent;
@@ -139,7 +155,8 @@
          class="fixed inset-0 bg-ink/40 backdrop-blur-[1px] z-30 lg:hidden"></div>
 
     {{-- Sidebar --}}
-    <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
+    <aside id="jbg-sidebar"
+           :class="{ 'is-open': sidebarOpen }"
            class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-white/95 backdrop-blur-sm border-r border-stoneborder flex flex-col transition-transform duration-200 lg:translate-x-0 pb-safe">
 
         {{-- Garis Aksen Tipis Warna Tema --}}
