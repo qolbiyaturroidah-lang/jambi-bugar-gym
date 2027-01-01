@@ -227,15 +227,19 @@
         </div>
 
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-            <form method="POST" action="{{ route('settings.seed-dummy') }}"
+            @if(\App\Models\Member::count() === 0)
+<form method="POST" action="{{ route('settings.seed-dummy') }}"
                   onsubmit="return confirm('Isi ulang database dengan 50 anggota dummy, absensi 14 hari, dan transaksi contoh? Data operasional yang ada saat ini akan diganti.')">
                 @csrf
                 <button type="submit"
                         class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-alabaster border border-stoneborder hover:border-pine hover:text-pine text-ink text-xs font-medium transition">
                     <i data-lucide="database" class="w-4 h-4"></i>
-                    Isi Data Dummy (50 Anggota)
+                    Muat Data Simulasi
                 </button>
             </form>
+@else
+<div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-600">Data operasional sudah terisi (<strong>{{ \App\Models\Member::count() }} anggota</strong>). Tombol <strong>Muat Data Simulasi</strong> disembunyikan otomatis untuk mencegah duplikasi data.</div>
+@endif
 
             <button type="button" @click="clearModal = true; confirmText = ''"
                     class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-terracotta-light border border-terracotta/30 hover:bg-terracotta hover:text-white text-terracotta text-xs font-semibold transition">

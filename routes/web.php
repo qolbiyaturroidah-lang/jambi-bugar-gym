@@ -57,3 +57,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/settings/seed-dummy', [SettingController::class, 'seedDummy'])->name('settings.seed-dummy');
     });
 });
+
+// Fitur Ubah Password (Admin & Manajer)
+Route::middleware('auth')->put('/profile/password', [\App\Http\Controllers\PasswordController::class, 'update'])
+    ->name('profile.password.update');

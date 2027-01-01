@@ -113,10 +113,14 @@ class SettingController extends Controller
 
     public function seedDummy()
     {
+        if (\App\Models\Member::count() > 0) {
+            return back()->with('error', 'Data operasional sudah terisi. Muat data simulasi hanya tersedia saat data masih kosong.');
+        }
+
         $seeder = new RealisticDummySeeder();
         $seeder->run();
 
         return redirect()->route('settings.index')
-            ->with('success', 'Data dummy demo (50 anggota, riwayat absensi 14 hari, dan transaksi bulan berjalan) berhasil diisi.');
+            ->with('success', 'Data simulasi demo (50 anggota, riwayat absensi 14 hari, dan transaksi bulan berjalan) berhasil diisi.');
     }
 }

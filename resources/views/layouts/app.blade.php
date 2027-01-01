@@ -213,7 +213,8 @@
                     </span>
                 </div>
             </div>
-            <form method="POST" action="{{ route('logout') }}">
+            <button type="button" onclick="window.dispatchEvent(new CustomEvent('open-password-modal'))" title="Ubah Password" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z"/></svg><span>Ubah Password</span></button>
+<form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit"
                         class="w-full flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-medium text-neutral-600 bg-white border border-stoneborder rounded-lg hover:border-terracotta hover:text-terracotta transition">
@@ -241,7 +242,7 @@
         </header>
 
         {{-- Flash Messages & Konten (extra bottom padding di HP untuk Bottom Nav) --}}
-        <main class="flex-1 p-3.5 sm:p-4 lg:p-8 pb-24 lg:pb-8 max-w-7xl w-full mx-auto">
+        <main class="flex-1 p-3.5 sm:p-4 lg:p-8 pb-24 lg:pb-8 max-w-7xl w-full mx-auto min-w-0">
             @if (session('success'))
                 <div class="mb-5 px-4 py-3 rounded-lg bg-pine-light border border-pine/20 text-pine text-sm flex items-center gap-2.5">
                     <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
@@ -390,5 +391,7 @@
     })();
 </script>
 @stack('scripts')
+
+    @include('partials.jbg-enhancements')
 </body>
 </html>
